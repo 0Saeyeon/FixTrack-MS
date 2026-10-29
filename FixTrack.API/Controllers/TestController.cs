@@ -8,8 +8,14 @@ namespace FixTrack.API.Controllers
     public class TestController : ControllerBase
     {
         [HttpGet]
-        public IActionResult Get()
+        public IActionResult Get(
+            [FromServices] IWebHostEnvironment environnement)
         {
+            if (!environnement.IsDevelopment())
+            {
+                return NotFound();
+            }
+
             return Ok(new
             {
                 message = "Bienvenue dans FixTrack API",
