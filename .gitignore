@@ -1,0 +1,21 @@
+﻿
+# Photos et fichiers privés
+**/StockagePrive/
+
+# Fichiers générés par .NET
+**/bin/
+**/obj/
+
+# Fichiers Visual Studio
+.vs/
+*.user
+*.suo
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Configuration locale et secrets
+.env
+.env.*
+**/appsettings.Development.json
