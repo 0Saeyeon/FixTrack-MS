@@ -1,4 +1,5 @@
 ﻿
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -31,5 +32,12 @@ namespace FixTrack.API.Models
 
         [ForeignKey(nameof(IdRole))]
         public Role Role { get; set; } = null!;
+
+        // Permettra d'invalider les anciens JWT
+        // après une réinitialisation du mot de passe.
+        public DateTime? DateModificationIdentifiantsUtc { get; set; }
+
+        public int VersionSession { get; set; } = 0;
     }
+    
 }

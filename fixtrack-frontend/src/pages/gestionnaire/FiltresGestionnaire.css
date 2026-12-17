@@ -1,0 +1,73 @@
+/* Filtres de suivi : styles limités aux composants de liste. */
+.gestionnaire-filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 20px;
+  padding: 16px;
+  background: #f8f7f4;
+  border: 1px solid #e7e0d4;
+  border-radius: 10px;
+}
+.gestionnaire-filtres label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #47565a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.gestionnaire-filtres select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d9dedb;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 400;
+  color: #192b30;
+  background: #fff;
+  min-height: 42px;
+}
+.gestionnaire-filtres-reset {
+  background: #fff;
+  border: 1px solid #bca77f;
+  color: #68532f;
+  border-radius: 7px;
+  min-height: 42px;
+  padding: 10px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.gestionnaire-filtres-reset:hover:not(:disabled) { background: #f0e8d9; }
+.gestionnaire-filtres-reset:disabled { opacity: .5; cursor: not-allowed; }
+.gestionnaire-filtres select:focus-visible,
+.gestionnaire-filtres-reset:focus-visible {
+  outline: 2px solid #a38553;
+  outline-offset: 2px;
+}
+.gestionnaire-filtres-compteur {
+  margin: 0 0 16px;
+  color: #576469;
+  font-size: 13px;
+}
+.gestionnaire-priorite-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gestionnaire-priorite-badge.urgente { color: #943c36; background: #fbe8e5; border-color: #efd2cd; }
+.gestionnaire-priorite-badge.haute { color: #8a581d; background: #fff1d8; border-color: #eedcb7; }
+.gestionnaire-priorite-badge.normale { color: #385f55; background: #e5efea; border-color: #d0e4da; }
+.gestionnaire-priorite-badge.basse { color: #4d5d72; background: #e8edf5; border-color: #d7e0ed; }
+.gestionnaire-priorite-badge.inconnue { color: #626b6c; background: #eeefed; border-color: #e3e5e2; }
+@media (max-width: 600px) {
+  .gestionnaire-filtres { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+}

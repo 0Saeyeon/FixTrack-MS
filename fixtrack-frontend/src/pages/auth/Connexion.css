@@ -1,0 +1,500 @@
+
+/* FIXTRACK M&S — CONNEXION IMMERSIVE */
+
+.login-page {
+  --login-navy: #10243b;
+  --login-accent: #78d6c6;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-family: "Jost", sans-serif;
+  color: #ffffff;
+
+ background:
+  linear-gradient(
+    110deg,
+    rgba(7, 20, 35, 0.88) 0%,
+    rgba(13, 35, 56, 0.70) 45%,
+    rgba(8, 24, 42, 0.52) 100%
+  ),
+  url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2400&q=85")
+    center / cover no-repeat;
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(120, 214, 198, 0.12),
+      transparent 45%
+    );
+}
+
+.login-container {
+  width: min(1200px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: center;
+  gap: 70px;
+}
+
+.login-brand {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.brand-logo strong {
+  color: var(--login-accent);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.12);
+  font-size: 32px;
+}
+
+.brand-content {
+  max-width: 610px;
+}
+
+.brand-label {
+  color: var(--login-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.brand-content h1 {
+  margin: 22px 0;
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  font-weight: 750;
+}
+
+.brand-content p {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.82);
+}
+
+.brand-footer {
+  color: rgba(255,255,255,0.60);
+  font-size: 13px;
+}
+
+/* FORMULAIRE EN VERRE DÉPOLI */
+
+.login-panel {
+  width: 100%;
+}
+
+.login-card {
+  padding: 42px 36px;
+  border: 1px solid rgba(255,255,255,0.30);
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.13);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow: 0 24px 70px rgba(0,0,0,0.25);
+}
+
+.login-welcome {
+  color: var(--login-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.login-card-header h2 {
+  margin: 12px 0;
+  color: #ffffff;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.login-card-header p {
+  margin-bottom: 32px;
+  color: rgba(255,255,255,0.76);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(255,255,255,0.27);
+  border-radius: 12px;
+  outline: none;
+
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-group input::placeholder {
+  color: rgba(255,255,255,0.57);
+}
+
+.form-group input:focus {
+  border-color: var(--login-accent);
+  background: rgba(255,255,255,0.18);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 92px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: var(--login-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 8px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+
+  border: none;
+  border-radius: 12px;
+  background: var(--login-accent);
+  color: var(--login-navy);
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+.login-submit:hover {
+  background: #a2eee0;
+  transform: translateY(-2px);
+}
+
+.login-submit:focus-visible,
+.toggle-password:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.login-card-footer {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.20);
+  text-align: center;
+  color: rgba(255,255,255,0.68);
+  font-size: 12px;
+}
+
+/* TABLETTES ET MOBILES */
+
+@media (max-width: 900px) {
+  .login-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 30px 22px;
+  }
+
+  .login-brand {
+    gap: 32px;
+  }
+
+  .brand-content h1 {
+    font-size: 44px;
+  }
+
+  .brand-footer {
+    display: none;
+  }
+
+  .login-panel {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 24px 16px;
+  }
+
+  .brand-content h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .brand-content p {
+    font-size: 14px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  .login-card-header h2 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-submit,
+  .form-group input {
+    transition: none;
+  }
+}
+
+.login-page button,
+.login-page input {
+  font-family: inherit;
+}
+
+
+/* ==========================================
+   FIXTRACK M&S — LUXE CONTEMPORAIN
+   TYPOGRAPHIE ET IDENTITÉ VISUELLE
+   ========================================== */
+
+.login-page {
+  --login-navy: #192b30;
+  --login-accent: #d8b783;
+  font-family: "Jost", sans-serif;
+}
+
+/* Logo et identité */
+
+.brand-logo {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -1.2px;
+}
+
+.brand-logo strong {
+  color: var(--login-accent);
+  font-family: "Jost", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+/* Petits textes architecturaux */
+
+.brand-label,
+.login-welcome {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--login-accent);
+}
+
+/* Grand titre de présentation */
+
+.brand-content h1 {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(46px, 5vw, 76px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+/* Description */
+
+.brand-content p {
+  font-family: "Jost", sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: 0.2px;
+}
+
+/* Titre du formulaire */
+
+.login-card-header h2 {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+}
+
+.login-card-header p {
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* Champs et libellés */
+
+.form-group label {
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.form-group input {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.toggle-password {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--login-accent);
+}
+
+/* Bouton principal */
+
+.login-submit {
+  background: var(--login-accent);
+  color: #192b30;
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 8px;
+}
+
+.login-submit:hover {
+  background: #ebd1a8;
+}
+
+/* Pied de page */
+
+.brand-footer,
+.login-card-footer {
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.6px;
+}
+
+/* Ajustements mobiles */
+
+@media (max-width: 480px) {
+  .brand-logo {
+    font-size: 25px;
+  }
+
+  .brand-content h1 {
+    font-size: 42px;
+  }
+
+  .login-card-header h2 {
+    font-size: 32px;
+  }
+
+  .brand-content p {
+    font-size: 15px;
+  }
+}
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.login-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 160, 160, 0.4);
+  border-radius: 8px;
+  background: rgba(130, 20, 30, 0.25);
+  color: #ffe0e0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}

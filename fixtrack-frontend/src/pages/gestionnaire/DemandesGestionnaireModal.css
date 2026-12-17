@@ -1,0 +1,100 @@
+/* Fenêtre native de la demande de maintenance : styles isolés. */
+dialog.gestionnaire-demande-modal {
+  box-sizing: border-box;
+  width: min(880px, calc(100% - 32px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: min(90vh, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e7e0d4;
+  border-radius: 16px;
+  color: #182d32;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(12, 27, 31, 0.28);
+  font-family: "Jost", sans-serif;
+}
+
+dialog.gestionnaire-demande-modal::backdrop {
+  background: rgba(14, 29, 34, 0.64);
+}
+
+.gestionnaire-demande-modal .gestionnaire-details-entete {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex-direction: row;
+  align-items: center;
+  margin: 0;
+  padding: 22px 28px;
+  background: #fff;
+  gap: 12px;
+}
+
+.gestionnaire-demande-modal .gestionnaire-details-grille {
+  padding: 24px 28px 28px;
+  gap: 14px;
+}
+
+.gestionnaire-demande-modal .gestionnaire-btn-fermer {
+  flex-shrink: 0;
+}
+
+.gestionnaire-demande-modal .gestionnaire-btn-fermer:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gestionnaire-demande-modal .gestionnaire-statut-formulaire select {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.gestionnaire-demande-modal :focus-visible {
+  outline: 2px solid #a38553;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  dialog.gestionnaire-demande-modal {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 12px;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-details-entete {
+    padding: 16px;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-details-surtitre {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-details-entete h3 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-btn-fermer {
+    padding: 10px 12px;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-details-grille {
+    padding: 16px;
+    grid-template-columns: 1fr;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-statut-formulaire {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gestionnaire-demande-modal .gestionnaire-statut-formulaire select,
+  .gestionnaire-demande-modal .gestionnaire-statut-formulaire button {
+    width: 100%;
+    min-width: 0;
+  }
+}

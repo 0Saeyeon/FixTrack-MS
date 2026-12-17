@@ -22,6 +22,14 @@ namespace FixTrack.API.Controllers
             _context = context;
         }
 
+
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+
         [HttpPost("interventions/{idIntervention:int}")]
         [Authorize(Roles = "Technicien")]
         public async Task<IActionResult> CreerRapport(
@@ -33,6 +41,15 @@ namespace FixTrack.API.Controllers
                 return BadRequest(new
                 {
                     message = "Identifiant d'intervention invalide."
+                });
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.DescriptionTravaux)
+                || dto.DescriptionTravaux.Trim().Length < 10)
+            {
+                return BadRequest(new
+                {
+                    message = "La description doit contenir au moins 10 caractères après suppression des espaces en début et en fin."
                 });
             }
 
@@ -79,6 +96,8 @@ namespace FixTrack.API.Controllers
                 });
             }
 
+         
+
             var rapport = new RapportIntervention
             {
                 IdIntervention = idIntervention,
@@ -88,7 +107,20 @@ namespace FixTrack.API.Controllers
             };
 
             _context.RapportsIntervention.Add(rapport);
-            await _context.SaveChangesAsync();
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+                when (ex.InnerException is Microsoft.Data.SqlClient.SqlException sqlEx
+                      && (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+            {
+                return Conflict(new
+                {
+                    message = "Un rapport existe déjà pour cette intervention."
+                });
+            }
 
             return StatusCode(201, new
             {
@@ -100,6 +132,13 @@ namespace FixTrack.API.Controllers
                 rapport.DateRapport
             });
         }
+
+
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
 
         [HttpGet("{idRapport:int}")]
         [Authorize(Roles = "Gestionnaire,Administrateur,Technicien")]
@@ -160,6 +199,12 @@ namespace FixTrack.API.Controllers
             });
         }
 
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+
         [HttpGet("interventions/{idIntervention:int}")]
         [Authorize(Roles = "Gestionnaire,Administrateur,Technicien")]
         public async Task<IActionResult> ObtenirRapportParIntervention(
@@ -219,6 +264,12 @@ namespace FixTrack.API.Controllers
                 rapport.DateRapport
             });
         }
+
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
 
         [HttpPut("{idRapport:int}")]
         [Authorize(Roles = "Technicien")]
@@ -282,6 +333,40 @@ namespace FixTrack.API.Controllers
                 rapport.DateRapport
             });
         }
+
+
+        // ==========================================
+        // GET : api/RapportsIntervention
+        // Liste de tous les rapports
+        // Gestionnaire et Administrateur
+        // ==========================================
+        [HttpGet]
+        [Authorize(Roles = "Gestionnaire,Administrateur")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> ObtenirTousLesRapports()
+        {
+            var rapports = await _context.RapportsIntervention
+                .AsNoTracking()
+                .OrderByDescending(r => r.DateRapport)
+                .Select(r => new
+                {
+                    r.IdRapport,
+                    r.IdIntervention,
+                    r.DescriptionTravaux,
+                    r.Commentaires,
+                    r.DateRapport,
+                    IdDemande = r.Intervention.IdDemande,
+                    IdTechnicien = r.Intervention.IdTechnicien,
+                    NomTechnicien = r.Intervention.Technicien.Nom,
+                    PrenomTechnicien = r.Intervention.Technicien.Prenom
+                })
+                .ToListAsync();
+
+            return Ok(rapports);
+        }
+
 
     }
 }

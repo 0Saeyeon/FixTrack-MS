@@ -1,0 +1,114 @@
+/* Formulaires immeubles et logements : fenêtre native, styles isolés. */
+dialog.gestionnaire-formulaire-modal {
+  box-sizing: border-box;
+  width: min(580px, calc(100% - 32px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: min(90vh, calc(100dvh - 32px));
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  color: #192b30;
+  border: 1px solid #e7e0d4;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(12, 27, 31, 0.28);
+  font-family: "Jost", sans-serif;
+}
+
+dialog.gestionnaire-formulaire-modal::backdrop {
+  background: rgba(14, 29, 34, 0.64);
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-modal-entete {
+  margin: 0;
+  padding: 22px 28px;
+  min-width: 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e7e0d4;
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-modal-entete h3 {
+  margin: 0;
+  font-size: 29px;
+  overflow-wrap: anywhere;
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-btn-fermer {
+  flex-shrink: 0;
+}
+
+.gestionnaire-formulaire-contenu {
+  padding: 26px 28px 28px;
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-champ input,
+.gestionnaire-formulaire-modal .gestionnaire-champ select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d9dedb;
+  border-radius: 8px;
+  padding: 13px 14px;
+  background: #fff;
+  color: #192b30;
+  font: inherit;
+}
+
+.gestionnaire-formulaire-modal :focus-visible {
+  outline: 2px solid #a38553;
+  outline-offset: 2px;
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-erreur {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #e7c1bb;
+  background: #fcf0ef;
+  color: #8f332b;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.gestionnaire-formulaire-modal .gestionnaire-modal-actions button:not(.gestionnaire-btn-principal) {
+  background: #fff;
+  color: #68532f;
+  border: 1px solid #bca77f;
+}
+
+.gestionnaire-formulaire-modal button:disabled,
+.gestionnaire-formulaire-modal input:disabled,
+.gestionnaire-formulaire-modal select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  dialog.gestionnaire-formulaire-modal {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 12px;
+  }
+
+  .gestionnaire-formulaire-modal .gestionnaire-modal-entete {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .gestionnaire-formulaire-modal .gestionnaire-modal-entete h3 {
+    font-size: 23px;
+  }
+
+  .gestionnaire-formulaire-modal .gestionnaire-btn-fermer {
+    padding: 10px 12px;
+  }
+
+  .gestionnaire-formulaire-contenu {
+    padding: 18px 16px;
+  }
+}

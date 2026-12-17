@@ -1,0 +1,124 @@
+
+.locataire-layout {
+  min-height: 100vh;
+  background: #0c1525;
+  color: #f4f0e8;
+  font-family: "Jost", sans-serif;
+}
+
+.locataire-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 36px;
+  background: #101c2e;
+  border-bottom: 1px solid #293750;
+}
+
+.locataire-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f4f0e8;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.locataire-logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.locataire-logo strong {
+  color: #c6a66b;
+}
+
+.locataire-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.locataire-menu a {
+  padding: 10px 14px;
+  color: #aeb8c8;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+.locataire-menu a:hover {
+  color: #e2c58c;
+  background: #1d2d44;
+}
+
+.locataire-menu a.locataire-nav-active {
+  background: #263750;
+  color: #e2c58c;
+}
+
+.locataire-compte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.locataire-compte span {
+  color: #e2c58c;
+  white-space: nowrap;
+}
+
+.locataire-compte button {
+  padding: 10px 14px;
+  background: transparent;
+  color: #f4f0e8;
+  border: 1px solid #657189;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.locataire-compte button:hover {
+  background: #293750;
+}
+
+.locataire-contenu {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .locataire-navigation {
+    flex-wrap: wrap;
+    padding: 18px 22px;
+  }
+
+  .locataire-menu {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .locataire-navigation {
+    padding: 16px;
+  }
+
+  .locataire-menu {
+    gap: 6px;
+  }
+
+  .locataire-menu a {
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  .locataire-compte {
+    flex-wrap: wrap;
+  }
+}

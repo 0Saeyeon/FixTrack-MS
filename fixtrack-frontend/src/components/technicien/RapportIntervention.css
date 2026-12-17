@@ -1,0 +1,250 @@
+
+.rapport-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: rgba(10, 22, 28, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.rapport-modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 780px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 38px;
+  background: #192b30;
+  color: #ffffff;
+  border: 1px solid #d8b783;
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+  font-family: "Jost", sans-serif;
+}
+
+.rapport-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #405159;
+}
+
+.rapport-eyebrow {
+  color: #d8b783;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.rapport-header h2 {
+  margin: 12px 0;
+  color: #ffffff;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 500;
+}
+
+.rapport-header p {
+  color: #aab8be;
+  margin: 0;
+}
+
+.rapport-close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid #d8b783;
+  border-radius: 8px;
+  background: transparent;
+  color: #d8b783;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.rapport-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 26px;
+  background: #263b43;
+  border-radius: 10px;
+}
+
+.rapport-status span {
+  color: #aab8be;
+}
+
+.rapport-status strong {
+  color: #d8b783;
+}
+
+.rapport-field {
+  margin-bottom: 26px;
+}
+
+.rapport-field label,
+.rapport-field-title {
+  display: block;
+  margin-bottom: 12px;
+  color: #d8b783;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rapport-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  background: #263b43;
+  color: #ffffff;
+  border: 1px solid #53646b;
+  border-radius: 10px;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.rapport-field textarea:focus {
+  border-color: #d8b783;
+  box-shadow: 0 0 0 3px rgba(216, 183, 131, 0.12);
+}
+
+.rapport-field textarea::placeholder {
+  color: #aab8be;
+}
+
+.rapport-field small {
+  display: block;
+  margin-top: 8px;
+  color: #aab8be;
+}
+
+.rapport-consultation .rapport-field {
+  padding: 20px;
+  background: #263b43;
+  border-radius: 10px;
+}
+
+.rapport-consultation .rapport-field p {
+  margin: 0;
+  color: #e0e6e8;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rapport-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  color: #aab8be;
+  font-size: 13px;
+}
+
+.rapport-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rapport-btn-primary,
+.rapport-btn-secondary {
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rapport-btn-primary {
+  background: #d8b783;
+  color: #192b30;
+  border: 1px solid #d8b783;
+}
+
+.rapport-btn-primary:hover:not(:disabled) {
+  background: #e8cca1;
+}
+
+.rapport-btn-secondary {
+  background: transparent;
+  color: #d8b783;
+  border: 1px solid #d8b783;
+}
+
+.rapport-btn-primary:disabled,
+.rapport-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rapport-erreur,
+.rapport-succes,
+.rapport-notice {
+  padding: 16px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.rapport-erreur {
+  color: #ffb8b8;
+  background: #542d33;
+}
+
+.rapport-succes {
+  color: #b8e8cf;
+  background: #234b40;
+}
+
+.rapport-notice {
+  background: #263b43;
+  border: 1px solid #53646b;
+}
+
+.rapport-notice h3 {
+  color: #d8b783;
+  margin-top: 0;
+}
+
+.rapport-message {
+  color: #e0e6e8;
+}
+
+@media (max-width: 600px) {
+  .rapport-overlay {
+    padding: 12px;
+  }
+
+  .rapport-modal {
+    max-height: calc(100dvh - 24px);
+    padding: 22px;
+  }
+
+  .rapport-status {
+    flex-direction: column;
+  }
+
+  .rapport-actions {
+    flex-direction: column;
+  }
+
+  .rapport-actions button {
+    width: 100%;
+  }
+}

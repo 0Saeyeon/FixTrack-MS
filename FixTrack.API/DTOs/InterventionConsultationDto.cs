@@ -17,6 +17,8 @@ namespace FixTrack.API.DTOs
 
         public DateTime? DateFin { get; set; }
 
+        public string Priorite { get; set; } = string.Empty;
+
         public string Statut { get; set; } = string.Empty;
     }
 }

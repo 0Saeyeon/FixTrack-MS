@@ -150,6 +150,52 @@ namespace FixTrack.API.Migrations
                     b.ToTable("INTERVENTION");
                 });
 
+            modelBuilder.Entity("FixTrack.API.Models.JournalAudit", b =>
+                {
+                    b.Property<int>("IdJournalAudit")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdJournalAudit"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AncienneValeur")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("DateAction")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("IdEntite")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IdUtilisateur")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NouvelleValeur")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("TypeEntite")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("IdJournalAudit");
+
+                    b.HasIndex("DateAction");
+
+                    b.HasIndex("IdUtilisateur");
+
+                    b.HasIndex("TypeEntite", "IdEntite");
+
+                    b.ToTable("JOURNAL_AUDIT");
+                });
+
             modelBuilder.Entity("FixTrack.API.Models.Logement", b =>
                 {
                     b.Property<int>("IdLogement")
@@ -231,6 +277,38 @@ namespace FixTrack.API.Migrations
                     b.ToTable("RAPPORT_INTERVENTION");
                 });
 
+            modelBuilder.Entity("FixTrack.API.Models.ReinitialisationMotDePasse", b =>
+                {
+                    b.Property<int>("IdReinitialisation")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdReinitialisation"));
+
+                    b.Property<DateTime>("DateExpirationUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateUtilisationUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdUtilisateur")
+                        .HasColumnType("int");
+
+                    b.Property<string>("JetonHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.HasKey("IdReinitialisation");
+
+                    b.HasIndex("IdUtilisateur");
+
+                    b.HasIndex("JetonHash")
+                        .IsUnique();
+
+                    b.ToTable("REINITIALISATION_MOT_DE_PASSE");
+                });
+
             modelBuilder.Entity("FixTrack.API.Models.Role", b =>
                 {
                     b.Property<int>("IdRole")
@@ -265,6 +343,9 @@ namespace FixTrack.API.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<DateTime?>("DateModificationIdentifiantsUtc")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("IdRole")
                         .HasColumnType("int");
 
@@ -281,6 +362,9 @@ namespace FixTrack.API.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("VersionSession")
+                        .HasColumnType("int");
 
                     b.HasKey("IdUtilisateur");
 
@@ -368,6 +452,17 @@ namespace FixTrack.API.Migrations
                         .IsRequired();
 
                     b.Navigation("Intervention");
+                });
+
+            modelBuilder.Entity("FixTrack.API.Models.ReinitialisationMotDePasse", b =>
+                {
+                    b.HasOne("FixTrack.API.Models.Utilisateur", "Utilisateur")
+                        .WithMany()
+                        .HasForeignKey("IdUtilisateur")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Utilisateur");
                 });
 
             modelBuilder.Entity("FixTrack.API.Models.Utilisateur", b =>

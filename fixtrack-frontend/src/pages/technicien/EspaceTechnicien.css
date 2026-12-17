@@ -1,0 +1,198 @@
+
+.espace-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.espace-filtres input,
+.espace-filtres select {
+  min-width: 180px;
+  flex: 1;
+  padding: 13px 16px;
+  background: #263b43;
+  color: #ffffff;
+  border: 1px solid #53646b;
+  border-radius: 9px;
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+}
+
+.espace-filtres input:focus,
+.espace-filtres select:focus {
+  outline: 2px solid #d8b783;
+  outline-offset: 2px;
+}
+
+.espace-erreur {
+  color: #ffb8b8;
+  background: #542d33;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.espace-calendrier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.espace-calendrier-header h3 {
+  color: #d8b783;
+  font-family: "Bodoni Moda", serif;
+  font-size: 25px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.espace-calendrier-header button {
+  width: 40px;
+  height: 40px;
+  background: #263b43;
+  color: #d8b783;
+  border: 1px solid #53646b;
+  border-radius: 8px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.espace-calendrier {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.espace-jour-nom {
+  padding: 10px 0;
+  color: #d8b783;
+  text-align: center;
+  font-weight: 600;
+}
+
+.espace-jour,
+.espace-jour-vide {
+  min-height: 90px;
+  min-width: 0;
+  border-radius: 9px;
+}
+
+.espace-jour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  text-align: left;
+  background: #263b43;
+  color: #ffffff;
+  border: 1px solid #405159;
+  cursor: pointer;
+  font-family: "Jost", sans-serif;
+}
+
+.espace-jour:hover,
+.espace-jour.selectionne {
+  border-color: #d8b783;
+}
+
+.espace-jour strong {
+  font-size: 15px;
+}
+
+.espace-jour-indicateur {
+  color: #d8b783;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.espace-jour-details {
+  margin-top: 24px;
+  padding: 24px;
+  background: #263b43;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.espace-jour-details h3 {
+  color: #d8b783;
+  margin-top: 0;
+}
+
+.espace-jour-details > div {
+  border-top: 1px solid #53646b;
+  padding: 16px 0;
+}
+
+.espace-bouton {
+  padding: 10px 16px;
+  background: #d8b783;
+  color: #192b30;
+  border: none;
+  border-radius: 8px;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.espace-profil-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.espace-profil-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: #263b43;
+  border: 1px solid #405159;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.espace-profil-champ span {
+  color: #aab8be;
+  font-size: 13px;
+}
+
+.espace-profil-champ strong {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.espace-note {
+  margin-top: 25px;
+  color: #aab8be;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .espace-profil-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .espace-calendrier {
+    gap: 3px;
+  }
+
+  .espace-jour {
+    min-height: 65px;
+    padding: 6px;
+  }
+
+  .espace-jour-indicateur {
+    font-size: 9px;
+  }
+
+  .espace-calendrier-header h3 {
+    font-size: 19px;
+  }
+}

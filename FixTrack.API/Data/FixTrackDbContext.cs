@@ -12,35 +12,85 @@ namespace FixTrack.API.Data
         {
         }
 
+        // ==========================================
+        // TABLES PRINCIPALES
+        // ==========================================
+
         public DbSet<Role> Roles => Set<Role>();
-        public DbSet<Utilisateur> Utilisateurs => Set<Utilisateur>();
-        public DbSet<Immeuble> Immeubles => Set<Immeuble>();
-        public DbSet<Logement> Logements => Set<Logement>();
+
+        public DbSet<Utilisateur> Utilisateurs
+            => Set<Utilisateur>();
+
+        public DbSet<Immeuble> Immeubles
+            => Set<Immeuble>();
+
+        public DbSet<Logement> Logements
+            => Set<Logement>();
+
         public DbSet<CategorieProbleme> CategoriesProbleme
             => Set<CategorieProbleme>();
+
         public DbSet<DemandeMaintenance> DemandesMaintenance
             => Set<DemandeMaintenance>();
-        public DbSet<Photo> Photos => Set<Photo>();
+
+        public DbSet<Photo> Photos
+            => Set<Photo>();
+
         public DbSet<Intervention> Interventions
             => Set<Intervention>();
+
         public DbSet<RapportIntervention> RapportsIntervention
             => Set<RapportIntervention>();
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        // ==========================================
+        // RÉINITIALISATION DU MOT DE PASSE
+        // ==========================================
+
+        public DbSet<ReinitialisationMotDePasse>
+            ReinitialisationsMotDePasse
+            => Set<ReinitialisationMotDePasse>();
+
+        // ==========================================
+        // JOURNAL D'AUDIT
+        // ==========================================
+
+        public DbSet<JournalAudit> JournauxAudit
+            => Set<JournalAudit>();
+
+        // ==========================================
+        // CONFIGURATION ENTITY FRAMEWORK CORE
+        // ==========================================
+
+        protected override void OnModelCreating(
+            ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // Index unique pour les noms de rôles
+            // ==========================================
+            // RÔLES
+            // ==========================================
+
             modelBuilder.Entity<Role>()
                 .HasIndex(r => r.NomRole)
                 .IsUnique();
 
+            // ==========================================
+            // UTILISATEURS
+            // ==========================================
 
             modelBuilder.Entity<Utilisateur>()
                 .HasOne(u => u.Role)
                 .WithMany(r => r.Utilisateurs)
                 .HasForeignKey(u => u.IdRole)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Utilisateur>()
+                .HasIndex(u => u.Courriel)
+                .IsUnique();
+
+            // ==========================================
+            // LOGEMENTS
+            // ==========================================
 
             modelBuilder.Entity<Logement>()
                 .HasOne(l => l.Immeuble)
@@ -54,6 +104,18 @@ namespace FixTrack.API.Data
                 .HasForeignKey(l => l.IdLocataire)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Logement>()
+                .HasIndex(l => new
+                {
+                    l.IdImmeuble,
+                    l.Numero
+                })
+                .IsUnique();
+
+            // ==========================================
+            // DEMANDES DE MAINTENANCE
+            // ==========================================
+
             modelBuilder.Entity<DemandeMaintenance>()
                 .HasOne(d => d.Locataire)
                 .WithMany()
@@ -66,11 +128,19 @@ namespace FixTrack.API.Data
                 .HasForeignKey(d => d.IdCategorie)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // ==========================================
+            // PHOTOS
+            // ==========================================
+
             modelBuilder.Entity<Photo>()
                 .HasOne(p => p.Demande)
                 .WithMany()
                 .HasForeignKey(p => p.IdDemande)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // ==========================================
+            // INTERVENTIONS
+            // ==========================================
 
             modelBuilder.Entity<Intervention>()
                 .HasOne(i => i.Demande)
@@ -88,6 +158,10 @@ namespace FixTrack.API.Data
                 .HasForeignKey(i => i.IdTechnicien)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // ==========================================
+            // RAPPORTS D'INTERVENTION
+            // ==========================================
+
             modelBuilder.Entity<RapportIntervention>()
                 .HasOne(r => r.Intervention)
                 .WithOne(i => i.Rapport)
@@ -95,13 +169,42 @@ namespace FixTrack.API.Data
                     r => r.IdIntervention)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Utilisateur>()
-                .HasIndex(u => u.Courriel)
+            // ==========================================
+            // CU-01 : RÉINITIALISATION DU MOT DE PASSE
+            // ==========================================
+
+            modelBuilder.Entity<ReinitialisationMotDePasse>()
+                .HasOne(r => r.Utilisateur)
+                .WithMany()
+                .HasForeignKey(r => r.IdUtilisateur)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ReinitialisationMotDePasse>()
+                .HasIndex(r => r.JetonHash)
                 .IsUnique();
 
-            modelBuilder.Entity<Logement>()
-                .HasIndex(l => new { l.IdImmeuble, l.Numero })
-                .IsUnique();
+            modelBuilder.Entity<ReinitialisationMotDePasse>()
+                .HasIndex(r => r.IdUtilisateur);
+
+            // ==========================================
+            // JOURNAL D'AUDIT
+            // ==========================================
+
+            // Recherche chronologique des événements
+            modelBuilder.Entity<JournalAudit>()
+                .HasIndex(j => j.DateAction);
+
+            // Recherche des actions liées à une entité
+            modelBuilder.Entity<JournalAudit>()
+                .HasIndex(j => new
+                {
+                    j.TypeEntite,
+                    j.IdEntite
+                });
+
+            // Recherche des actions par utilisateur
+            modelBuilder.Entity<JournalAudit>()
+                .HasIndex(j => j.IdUtilisateur);
         }
     }
 }

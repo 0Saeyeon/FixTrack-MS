@@ -1,8 +1,9 @@
-﻿using FixTrack.API.Data;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿
+using FixTrack.API.Data;
 using FixTrack.API.DTOs;
 using FixTrack.API.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace FixTrack.API.Controllers
@@ -14,23 +15,58 @@ namespace FixTrack.API.Controllers
     {
         private readonly FixTrackDbContext _context;
 
-        public InterventionsController(
-            FixTrackDbContext context)
+        public InterventionsController(FixTrackDbContext context)
         {
             _context = context;
         }
 
+
+        // GET : api/Interventions
+        // Consultation de toutes les interventions.
+        [HttpGet]
+        [Authorize(Roles = "Gestionnaire,Administrateur")]
+        public async Task<ActionResult<List<InterventionConsultationDto>>>
+            ObtenirToutesLesInterventions()
+        {
+            var interventions = await _context.Interventions
+                .AsNoTracking()
+                .OrderByDescending(i => i.DateAssignation)
+                .Select(i => new InterventionConsultationDto
+                {
+                    IdIntervention = i.IdIntervention,
+                    IdDemande = i.IdDemande,
+                    IdTechnicien = i.IdTechnicien,
+                    DateAssignation = i.DateAssignation,
+                    DateDebut = i.DateDebut,
+                    DateFin = i.DateFin,
+                    Priorite = i.Demande.Priorite,
+                    Statut = i.Statut
+                })
+                .ToListAsync();
+
+            return Ok(interventions);
+        }
+
+
+        // POST : api/Interventions/demandes/1/assignation
         [HttpPost("demandes/{idDemande:int}/assignation")]
         [Authorize(Roles = "Gestionnaire,Administrateur")]
         public async Task<IActionResult> AssignerTechnicien(
             int idDemande,
             [FromBody] AssignationInterventionDto dto)
         {
-            // Vérifier l'existence de la demande
-            var demandeExiste = await _context.DemandesMaintenance
-                .AnyAsync(d => d.IdDemande == idDemande);
+            if (idDemande <= 0)
+            {
+                return BadRequest(new
+                {
+                    message = "Identifiant de demande invalide."
+                });
+            }
 
-            if (!demandeExiste)
+            var demande = await _context.DemandesMaintenance
+                .FirstOrDefaultAsync(d => d.IdDemande == idDemande);
+
+            if (demande == null)
             {
                 return NotFound(new
                 {
@@ -38,10 +74,26 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            // Vérifier que l'utilisateur est un technicien
+            if (demande.Statut != "Ouvert")
+            {
+                return Conflict(new
+                {
+                    message = "Seule une demande ouverte peut être assignée."
+                });
+            }
+
+            if (!dto.IdTechnicien.HasValue ||
+                dto.IdTechnicien.Value <= 0)
+            {
+                return BadRequest(new
+                {
+                    message = "Identifiant de technicien invalide."
+                });
+            }
+
             var technicienExiste = await _context.Utilisateurs
                 .AnyAsync(u =>
-                    u.IdUtilisateur == dto.IdTechnicien &&
+                    u.IdUtilisateur == dto.IdTechnicien.Value &&
                     u.Role.NomRole == "Technicien");
 
             if (!technicienExiste)
@@ -52,7 +104,6 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            // Empêcher une deuxième assignation
             var dejaAssignee = await _context.Interventions
                 .AnyAsync(i => i.IdDemande == idDemande);
 
@@ -64,16 +115,18 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            // Créer l'intervention
             var intervention = new Intervention
             {
                 IdDemande = idDemande,
-                IdTechnicien = dto.IdTechnicien!.Value,
+                IdTechnicien = dto.IdTechnicien.Value,
                 DateAssignation = DateTime.UtcNow,
                 Statut = "Assignee"
             };
 
+            // Synchroniser les deux entités avant une seule sauvegarde.
+            demande.Statut = "En cours";
             _context.Interventions.Add(intervention);
+
             await _context.SaveChangesAsync();
 
             return StatusCode(201, new
@@ -83,14 +136,16 @@ namespace FixTrack.API.Controllers
                 intervention.IdDemande,
                 intervention.IdTechnicien,
                 intervention.DateAssignation,
-                intervention.Statut
+                StatutIntervention = intervention.Statut,
+                StatutDemande = demande.Statut
             });
         }
 
+        // GET : api/Interventions/1
         [HttpGet("{idIntervention:int}")]
         [Authorize(Roles = "Gestionnaire,Administrateur,Technicien")]
-        public async Task<ActionResult<InterventionConsultationDto>> ObtenirIntervention(
-            int idIntervention)
+        public async Task<ActionResult<InterventionConsultationDto>>
+            ObtenirIntervention(int idIntervention)
         {
             if (idIntervention <= 0)
             {
@@ -111,10 +166,10 @@ namespace FixTrack.API.Controllers
                     DateAssignation = i.DateAssignation,
                     DateDebut = i.DateDebut,
                     DateFin = i.DateFin,
+                    Priorite = i.Demande.Priorite,
                     Statut = i.Statut
                 })
                 .FirstOrDefaultAsync();
-
 
             if (intervention == null)
             {
@@ -124,14 +179,11 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            // Un technicien ne peut consulter que ses interventions.
             if (User.IsInRole("Technicien"))
             {
+                var claim = User.FindFirst("sub")?.Value;
 
-                var idUtilisateurClaim = User.FindFirst("sub")?.Value;
-
-
-                if (!int.TryParse(idUtilisateurClaim, out int idUtilisateur))
+                if (!int.TryParse(claim, out int idUtilisateur))
                 {
                     return Forbid();
                 }
@@ -143,16 +195,17 @@ namespace FixTrack.API.Controllers
             }
 
             return Ok(intervention);
-
         }
 
+        // GET : api/Interventions/mes-interventions
         [HttpGet("mes-interventions")]
         [Authorize(Roles = "Technicien")]
-        public async Task<ActionResult<List<InterventionConsultationDto>>> ObtenirMesInterventions()
+        public async Task<ActionResult<List<InterventionConsultationDto>>>
+            ObtenirMesInterventions()
         {
-            var idUtilisateurClaim = User.FindFirst("sub")?.Value;
+            var claim = User.FindFirst("sub")?.Value;
 
-            if (!int.TryParse(idUtilisateurClaim, out int idTechnicien))
+            if (!int.TryParse(claim, out int idTechnicien))
             {
                 return Forbid();
             }
@@ -169,6 +222,7 @@ namespace FixTrack.API.Controllers
                     DateAssignation = i.DateAssignation,
                     DateDebut = i.DateDebut,
                     DateFin = i.DateFin,
+                    Priorite = i.Demande.Priorite,
                     Statut = i.Statut
                 })
                 .ToListAsync();
@@ -176,10 +230,11 @@ namespace FixTrack.API.Controllers
             return Ok(interventions);
         }
 
-
+        // PATCH : api/Interventions/1/demarrer
         [HttpPatch("{idIntervention:int}/demarrer")]
         [Authorize(Roles = "Technicien")]
-        public async Task<IActionResult> DemarrerIntervention(int idIntervention)
+        public async Task<IActionResult> DemarrerIntervention(
+            int idIntervention)
         {
             if (idIntervention <= 0)
             {
@@ -189,15 +244,16 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            var idUtilisateurClaim = User.FindFirst("sub")?.Value;
+            var claim = User.FindFirst("sub")?.Value;
 
-            if (!int.TryParse(idUtilisateurClaim, out int idTechnicien))
+            if (!int.TryParse(claim, out int idTechnicien))
             {
                 return Forbid();
             }
 
             var intervention = await _context.Interventions
-                .FirstOrDefaultAsync(i => i.IdIntervention == idIntervention);
+                .FirstOrDefaultAsync(i =>
+                    i.IdIntervention == idIntervention);
 
             if (intervention == null)
             {
@@ -220,8 +276,31 @@ namespace FixTrack.API.Controllers
                 });
             }
 
+            var demande = await _context.DemandesMaintenance
+                .FirstOrDefaultAsync(d =>
+                    d.IdDemande == intervention.IdDemande);
+
+            if (demande == null)
+            {
+                return Conflict(new
+                {
+                    message = "La demande associée est introuvable."
+                });
+            }
+
+            if (demande.Statut != "En cours")
+            {
+                return Conflict(new
+                {
+                    message = "Le statut de la demande est incohérent avec l'assignation."
+                });
+            }
+
             intervention.DateDebut = DateTime.UtcNow;
             intervention.Statut = "EnCours";
+
+            // La demande reste « En cours » pendant les travaux.
+            demande.Statut = "En cours";
 
             await _context.SaveChangesAsync();
 
@@ -232,14 +311,16 @@ namespace FixTrack.API.Controllers
                 intervention.IdDemande,
                 intervention.IdTechnicien,
                 intervention.DateDebut,
-                intervention.Statut
+                StatutIntervention = intervention.Statut,
+                StatutDemande = demande.Statut
             });
         }
 
-
+        // PATCH : api/Interventions/1/terminer
         [HttpPatch("{idIntervention:int}/terminer")]
         [Authorize(Roles = "Technicien")]
-        public async Task<IActionResult> TerminerIntervention(int idIntervention)
+        public async Task<IActionResult> TerminerIntervention(
+            int idIntervention)
         {
             if (idIntervention <= 0)
             {
@@ -249,15 +330,16 @@ namespace FixTrack.API.Controllers
                 });
             }
 
-            var idUtilisateurClaim = User.FindFirst("sub")?.Value;
+            var claim = User.FindFirst("sub")?.Value;
 
-            if (!int.TryParse(idUtilisateurClaim, out int idTechnicien))
+            if (!int.TryParse(claim, out int idTechnicien))
             {
                 return Forbid();
             }
 
             var intervention = await _context.Interventions
-                .FirstOrDefaultAsync(i => i.IdIntervention == idIntervention);
+                .FirstOrDefaultAsync(i =>
+                    i.IdIntervention == idIntervention);
 
             if (intervention == null)
             {
@@ -276,26 +358,49 @@ namespace FixTrack.API.Controllers
             {
                 return Conflict(new
                 {
-                    message = "Cette intervention ne peut pas être terminée."
+                    message = "Seule une intervention en cours peut être terminée."
+                });
+            }
+
+            var demande = await _context.DemandesMaintenance
+                .FirstOrDefaultAsync(d =>
+                    d.IdDemande == intervention.IdDemande);
+
+            if (demande == null)
+            {
+                return Conflict(new
+                {
+                    message = "La demande associée est introuvable."
+                });
+            }
+
+            if (demande.Statut != "En cours")
+            {
+                return Conflict(new
+                {
+                    message = "Le statut de la demande est incohérent avec l'intervention."
                 });
             }
 
             intervention.DateFin = DateTime.UtcNow;
             intervention.Statut = "Terminee";
 
+            // Une intervention terminée résout la demande.
+            demande.Statut = "Résolu";
+
             await _context.SaveChangesAsync();
 
             return Ok(new
             {
-                message = "Intervention terminée avec succès.",
+                message = "Intervention terminée et demande résolue.",
                 intervention.IdIntervention,
                 intervention.IdDemande,
                 intervention.IdTechnicien,
                 intervention.DateDebut,
                 intervention.DateFin,
-                intervention.Statut
+                StatutIntervention = intervention.Statut,
+                StatutDemande = demande.Statut
             });
         }
-
     }
 }
